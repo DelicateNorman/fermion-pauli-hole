@@ -1,0 +1,18 @@
+  R   uniform gap    moved gap     ratio (rounded)
+  5   8.503150e-06   7.023333e-06   0.825968
+  8   1.654092e-06   1.368729e-06   0.827481
+ 12   3.851595e-07   3.065959e-07   0.796023
+ 15   1.741546e-07   1.371486e-07   0.787511
+ 18   9.440293e-08   7.234757e-08   0.766370
+ 26   2.737669e-08   2.022973e-08   0.738940
+ 32   1.377031e-08   1.072480e-08   0.778835
+ 38   7.859432e-09   5.974839e-09   0.760213
+ 48   3.700315e-09   2.790013e-09   0.753993
+ 60   1.816279e-09   1.274897e-09   0.701928
+ 66   1.343951e-09   9.208134e-10   0.685154
+ 78   7.942421e-10   5.440007e-10   0.684931
+ 90   5.075182e-10   3.278033e-10   0.645895
+105   3.139540e-10   1.949486e-10   0.620946
+Rounded cell overlaps matched all 28 rational integrals.
+Rejected 116 invalid inputs and 14 valid offset lists failing the target.
+Checked 3632 cell patterns of 2+ runs, through 11 cells, including 72 exact equality cases.

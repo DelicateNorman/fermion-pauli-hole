@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Density correlations in finite-range fermion chains},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}CONDENSED MATTER \quad / \quad FREE FERMIONS}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\begin{document}
+{\huge\bfseries\color{ink}Density correlations in finite-range fermion chains\par}
+{\large\color{green}How evenly can the Pauli hole be spread over lattice separations?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad A sharp scale for the remaining error?}
+Consider an infinite chain of noninteracting spinless fermions with one orbital per site, translation invariance and number conservation. Let $R\ge2$ be the largest allowed hopping distance. Complex hopping amplitudes with Hermitian reverse amplitudes are allowed. Fill the ground state to half filling at zero temperature, excluding constant dispersions.
+
+Write $E\subset\T$ for the filled momenta in turns. Its indicator $f$ has Fourier coefficients
+\[
+ f_n=\int_0^1 f(x)\ee^{-2\pi\ii nx}\dd x .
+\]
+The connected density correlation at nonzero separation $n$ is $-|f_n|^2$. Its total magnitude over all such separations is always $1/4$. To measure the concentration of this deficit define
+\[
+ I(E)=\sum_{n\ne0}|f_n|^4,\qquad
+ I_R=\min_{\substack{|E|=1/2\\E\text{ a union of at most }R\text{ arcs}}} I(E) .
+\]
+These arcs give exactly the allowed class up to null sets. Set
+\[
+ a=\frac{1-\sqrt{1-1/R}}2,\qquad L_R=R^2\left(\frac23a^3-a^4\right).
+\]
+
+\textbf{Open question.} Is the following strict inequality true?
+\[
+ \boxed{\displaystyle\liminf_{R\to\infty}R^{13/4}(I_R-L_R)>0.}
+\]
+
+\subt{Results for review}
+We prove $I_R>L_R$ for every $R\ge2$ and $I_R\sim L_R\sim 1/(96R)$. For $4R-1$ prime we obtain the stronger bound $I_R-L_R=O(R^{-13/4})$. Thus the liminf in the question is finite and nonnegative. A positive answer would match this construction in order along its prime subsequence. A negative answer requires a sequence doing strictly better in order.
+
+The lower bound uses the shape of the static structure factor. For the upper bound, moving the ends of filled intervals in correlated groups improves on uniform expansion of a quadratic-residue pattern.
+\page{2 \quad A lower bound from the structure factor}
+A dispersion of degree $R$ has at most $2R$ crossings of the chemical potential. Conversely any $r\le R$ distinct filled arcs with separated endpoints $x_j$ can be selected by the sign of
+\[
+ \prod_{j=1}^{2r}\sin\big(\pi(x-x_j)\big).
+\]
+This is a real trigonometric polynomial of degree $r$, giving admissible Hermitian hoppings. We may ignore individual endpoints.
+
+For this section allow any filling $0<\nu<1$ and write $v=\nu(1-\nu)$. The one-body kernel is given by the filled-momentum integral as in \cite{Jones}. Wick's rule therefore gives the connected density correlation $\nu\mathbf 1_{\{n=0\}}-|f_n|^2$. Its Fourier series in momentum transfer $t$ is the equal-time structure factor per site
+\[
+ S(t)=v-F(t),\qquad F(t)=\int_0^1 f(x)f(x+t)\dd x-\nu^2.
+\]
+This overlap description has a continuum analogue in \cite{Tor}. Parseval gives $\sum_{n\ne0}|f_n|^2=v$ and $I(E)=\int_0^1 F(t)^2\dd t$. In particular the minimum exists. One can parameterize arcs and intervening gaps by their lengths in closed simplices after a translation, allowing zero lengths. Convergence of lengths implies convergence in measure and hence uniform convergence of $F$.
+
+\subt{The best profile subject to a slope bound}
+Write $|t|$ for distance to zero on the unit circle. The overlap lost on shifting the set by $t$ is at most $R|t|$, from at most $R$ outgoing ends. Therefore $F(t)\ge v-R|t|$. Also $\int F=0$. Let $a\in(0,1/2]$ solve $Ra(1-a)=v$, and put
+\[
+ F_*(t)=R(a-|t|)_+-Ra^2,\qquad
+ L(R,\nu)=\int F_*^2=R^2(2a^3/3-a^4).
+\]
+This profile has mean zero and agrees with $v-R|t|$ on $|t|\le a$. Expanding the square and using the two zero means gives the exact identity
+\[
+ I(E)-L(R,\nu)=\|F-F_*\|_2^2+
+      2R\int_{|t|\le a}(a-|t|)(F(t)-F_*(t))\dd t . \tag{1}
+\]
+Both terms are nonnegative. This proves the lower bound and characterizes equality by $F=F_*$ everywhere by continuity. At half filling this gives the $L_R$ of Section 1.
+\page{3 \quad Equality forces a grid}
+Suppose $F=F_*$. There must be $R$ nonempty arcs separated by nonempty gaps, since the right derivative at the origin is $-R$. Denote the $2R$ distinct boundary points by $x_j$ and the respective jumps of $f$ by $s_j=\pm1$, in alternating order. As distributions,
+\[
+ F''=-\sum_{i,j}s_i s_j\,\delta_{x_j-x_i},\qquad
+ F_*''=-2R\delta_0+R\delta_a+R\delta_{-a}.
+\]
+These formulas follow by moving one derivative onto each factor in the overlap. In directed circle distances take representatives in $[0,1)$.
+
+\subt{Every adjacent spacing must be a multiple of $a$}
+If any adjacent spacing is not an integer multiple of $a$, take the smallest such spacing $d$. A directed distance $d$ spanning at least two adjacent spacings would be a sum of smaller spacings, all multiples of $a$. This is impossible. Thus every contribution at $d$ to $F''$ comes from adjacent points, all with positive sign. It follows that $d$ is either $a$ or $1-a$. The first contradicts the choice of $d$. The second needs a separate check.
+
+Indeed for $R\ge2$ we have $a<1/2$ and $1-a>a$. Every smaller spacing is at least $a$ if it is a positive multiple of $a$. With one spacing $1-a$, the remaining $2R-1$ spacings sum to only $a$, a contradiction. Hence all spacings are integer multiples of $a$.
+
+Consequently $N=1/a$ is an integer and after rotation $E$ consists of a subset of the $N$ equal cells. The centered overlaps at all nonzero grid shifts must be the same. Equivalently, each nonzero residue modulo $N$ occurs equally often among ordered differences of occupied cell indices. Such subsets are called cyclic difference sets \cite{MB}. Conversely, if $1/a=N$ and a union of grid cells with the required filling has this property, its piecewise linear overlap interpolates the prescribed values. The plateau height is fixed by the zero mean. The slope at zero is then $-R$, so there are precisely $R$ arcs and equality holds.
+
+\subt{Half filling}
+Now $1/a=2R+2\sqrt{R(R-1)}$ is irrational for every integer $R\ge2$ since $R(R-1)$ lies strictly between consecutive squares. This proves $I_R>L_R$. The omitted case $R=1$ at half filling actually gives equality with a semicircle.
+\page{4 \quad A nearby filling with exact equality}
+Return to half filling as the target. Take $p=4R-1$ prime and first use a slightly smaller filling. Center $p$ cells of width $1/p$ at $j/p$, $j\in\Z/p\Z$. Occupy those for which $j$ is a nonzero square modulo $p$. Denote this indicator by $f^0$, the cell values by $c_j$, its Fourier coefficients by $u_n$ and the centered overlap by $F^0$.
+
+Let $\chi$ be the quadratic character, with $\chi(0)=0$. The identities used here are the standard Legendre sequence properties \cite{MB}. To see them directly, write
+\[
+ c_j=(1+\chi(j)-\mathbf 1_{\{j=0\}})/2.
+\]
+There are $(p-1)/2$ occupied cells, $\chi(-j)=-\chi(j)$ since $p\equiv3\bmod4$, and for $m\ne0$,
+\[
+ \sum_j\chi(j)\chi(j+m)=-1.
+\]
+Indeed on $j\ne0$ the map $j\mapsto(j+m)/j$ runs through all residues except one (the residue $1$). Thus $\sum_j c_jc_{j+m}=(p-3)/4=R-1$ at every nonzero shift. There are $R$ occupied runs. At filling $\nu_0=(p-1)/(2p)$ we have $R p^{-1}(1-p^{-1})=\nu_0(1-\nu_0)$, so Section 3 gives
+\[
+ F^0(t)=R(p^{-1}-|t|)_+-Rp^{-2}.
+\]
+The half-filling value of $a$ differs from $1/p$ by $O(p^{-3})$ since $1/4-\nu_0(1-\nu_0)=1/(4p^2)$. In particular
+\[
+ \|F^0-F_*\|_2^2=O(p^{-4}) . \tag{2}
+\]
+
+\subt{A phase property of the original coefficients}
+For $n\ge1$ write $W_n=(p+n)^{-1}$. We have
+\[
+ |u_n|\le C\sqrt p\,W_n,\qquad |\Re u_n|\le C W_n. \tag{3}
+\]
+In fact $u_n=0$ at nonzero multiples of $p$. Otherwise $u_n$ is
+\[
+ \frac{\sin(\pi n/p)}{2\pi n}
+ \left(\sum_{j\bmod p}\chi(j)\ee^{-2\pi\ii n j/p}-1\right).
+\]
+The sum is purely imaginary by oddness, with squared modulus $p$ from the correlation identity above. The smaller real part in (3) will reduce a cross term.
+\page{5 \quad Move reflected ends in groups}
+The original boundary points are $x_j=(j-1/2)/p$ for those indices $j$ with $s_j=c_j-c_{j-1}\ne0$. Let $B$ be this set of indices, of size $2R$. Reflection sends $j$ to $1-j$. Except at $j=0,1$ the two reflected jumps agree by $c_{-j}=1-c_j$ for $j\ne0$. Omitting these exceptional indices and the one possible fixed point leaves reflected pairs of equal jump sign.
+
+Combine a positive pair with a negative pair to make a group of four. Repeat until only one sign of pair remains. There are $O(1)$ ungrouped ends since the original numbers of positive and negative jumps agree and only $O(1)$ points were omitted. Include all omitted ends among the ungrouped ones.
+
+\subt{A fixed filling in every sample}
+Put
+\[
+ \delta=\frac1{4pR},\qquad \sigma=p^{-7/4},\qquad
+ x_j'=x_j+\eta_j-s_j\delta .
+\]
+Assign the same $\eta_j$ to all four members of a group, independently from group to group, uniform on $[-\sigma,\sigma]$. Use $\eta_j=0$ on ungrouped ends. We take $p$ sufficiently large throughout. The endpoints stay in cyclic order since the original minimum spacing is at least $1/p$ and $\sigma+\delta=o(1/p)$. Interpret the new arcs using the same jump signs.
+
+The change of occupied length equals $-\sum_{j\in B}s_j(\eta_j-s_j\delta)=2R\delta=1/(2p)$ in every realization. Thus half filling is exact. For the resulting indicator $f$, on $|t|\le1/p-2(\sigma+\delta)$ we have $F(t)=1/4-R|t|$ since jumps cannot overlap under such a shift. For all $t$, $F$ is $R$-Lipschitz by moving the second indicator, with at most $R|h|$ of either gained or lost overlap on each shift $h$. It follows that the second term in (1) is $O(p^2\sigma^3)$, since its integrand vanishes except within $O(\sigma)$ of the two edges $\pm a$ on the indicated domain.
+
+\subt{An unsigned endpoint sum}
+Put $B_n=\sum_{j\in B}\ee^{-2\pi\ii n x_j}$. Reflected pairing bounds $|\Im B_n|$ uniformly by a constant. Also $|B_n|$ is $p$-periodic and
+\[
+ \sum_{n=1}^p|B_n|^2=p|B|=O(p^2),\qquad
+ \sum_{n=1}^p|B_n|^4=O(p^4). \tag{4}
+\]
+The first is discrete Parseval and the second uses $|B_n|\le |B|$.
+\page{6 \quad Random Fourier estimates}
+Work with $n\ge1$ and abbreviate $w=2\pi n$ and $T_n=\min(\sigma,1/n)$. The derivative of the new indicator gives
+\[
+ f_n=\frac1{\ii w}\sum_{j\in B}\ee^{-\ii w x_j}
+       (s_j\cos(w\delta)+\ii\sin(w\delta))\,\ee^{-\ii w\eta_j}.
+\]
+Let $K_n=\sin(w\sigma)/(w\sigma)$. Each grouped end has $\E\exp(-\ii w\eta_j)=K_n$. Thus
+\[
+ f_n-u_n=P_n+Q_n+H_n+Z_n,\qquad Z_n=f_n-\E f_n ,
+\]
+where
+\begin{align*}
+ P_n&=(K_n\cos(w\delta)-1)u_n,
+ &
+ Q_n&=K_n\frac{\sin(w\delta)}w B_n,\\
+ |P_n|&\le C\min(n^2\sigma^2,1)|u_n|,
+ &
+ |H_n|&\le C\min(n\sigma^2,1/n).
+\end{align*}
+Here $H_n$ corrects for the $O(1)$ ungrouped ends with expectation $1$ in place of $K_n$. The bound uses $|1-K_n|\le C\min(n^2\sigma^2,1)$.
+
+\subt{The error in the imaginary part is smaller}
+The group contributions to $Z_n$ are independent and centered. Each is bounded by $C T_n$ since $|\exp(-\ii w\eta)-K_n|\le C\min(n\sigma,1)$. Thus
+\[
+ \E|Z_n|^2\le C p T_n^2,\qquad
+ \E|Z_n|^4\le C p^2 T_n^4. \tag{5}
+\]
+In expanding the fourth moment, terms with an unpaired group index vanish. There are $O(p^2)$ remaining terms.
+
+For $n\le1/\sigma$ we also have
+\[
+ \E|\Im Z_n|^2\le C p n^2\sigma^4 . \tag{6}
+\]
+Indeed the centered phase factor is $-\ii w\eta+O(w^2\sigma^2)$. In the coefficient multiplying it, replacing $\cos(w\delta)$ by one and $\sin(w\delta)$ by zero costs $O(\delta)$ after division by $\ii w$. The remaining coefficient is purely imaginary because each reflected pair has the same sign. Its product with the linear phase term is real. The imaginary remainder in each group is therefore at most $C(n\sigma^2+n\sigma\delta)=O(n\sigma^2)$. Sum its variance using independence.
+\page{7 \quad Summing the errors}
+Parseval gives $\|F-F^0\|_2^2=2\sum_{n\ge1}(|f_n|^2-|u_n|^2)^2$. For each term $Y_n=P_n,Q_n,H_n,Z_n$ it thus suffices to bound
+\[
+ \sum_{n\ge1}\E\big[|Y_n|^4+|\Re(\overline{u_n}Y_n)|^2\big], \tag{7}
+\]
+by expanding the squared magnitude of $u_n+(f_n-u_n)$ and applying the finite sum power inequalities. We use $W_n\le1/n$ and $\sum W_n^2=O(1/p)$.
+
+\subt{Terms $P_n,H_n$}
+Both are bounded by $C\sqrt p\,\min(n\sigma^2,1/n)$ by (3) and Section 6. Hence (7) for either is bounded by
+\[
+ C p^2\left(\sum_{n\le1/\sigma}(n^4\sigma^8+\sigma^4)+
+                    \sum_{n>1/\sigma}n^{-4}\right)=O(p^2\sigma^3).
+\]
+
+\subt{Term $Q_n$}
+The multiplier of $B_n$ is real and bounded by $C\delta\min(1,1/(n\sigma))$. Using (4) period by period gives
+\[
+ \sum|Q_n|^4\le C\delta^4 p^4\left(1+\frac1{p\sigma}\right)
+   =O(p^{-5}/\sigma).
+\]
+Indeed the decreasing weight $\min(1,(n\sigma)^{-4})$ has the sum of its block maxima bounded by one plus its integral divided by $p$. Since $|\Im B_n|\le C$, (3) yields
+\[
+ \sum|\Re(\overline{u_n}Q_n)|^2\le
+ C\delta^2\sum W_n^2(|B_n|^2+p)=O(\delta^2).
+\]
+For the $|B_n|^2$ term use (4) and $W_n^2\le1/((k+1)p)^2$ in block $kp<n\le(k+1)p$ for $k\ge0$.
+
+\subt{Term $Z_n$}
+The fourth powers sum to $O(p^2\sigma^3)$ by (5). The contribution from $(\Re u_n)(\Re Z_n)$ after squaring and averaging sums to at most $Cp\sigma^2\sum W_n^2=O(\sigma^2)$. By (6) at low frequencies and (5) at high frequencies, $(\Im u_n)(\Im Z_n)$ contributes at most
+\[
+ C p^2\left(\sum_{n\le1/\sigma}\sigma^4+\sum_{n>1/\sigma}n^{-4}\right)
+     =O(p^2\sigma^3).
+\]
+\page{8 \quad Why moving the ends helps}
+Combining (1), (2) and (7), using the triangle inequality in $L^2$ and Tonelli for nonnegative terms, gives
+\[
+ \E[I(E)-L_R]\le C\big(p^2\sigma^3+p^{-5}/\sigma+\sigma^2+p^{-4}\big)
+   =O(p^{-13/4})
+\]
+for $\sigma=p^{-7/4}$. This bounds the minimum without requiring any exchange of minimization with a limit.
+
+\subt{Uniform expansion has a larger error}
+For comparison set every $\eta_j=0$, keeping the same outward expansion $\delta$. This deterministic construction gives
+\[
+ I(E)-L_R=\Theta(p^{-3}).
+\]
+For the upper bound, take $K_n=1$ in Section 6 and drop $H_n,Z_n$. The bounds in Section 7 for $P_n,Q_n$ apply with $\sigma$ replaced by $\delta$ since now $|\sin(w\delta)/w|\le C\delta\min(1,1/(n\delta))$. The linear penalty in (1) is $O(p^2\delta^3)$ by the same support estimate. This gives $O(p^{-3})$.
+
+For the matching lower bound look at $n=\ell p$, $1\le\ell\le R$. There $u_n=0$ and $|B_n|=2R$. Since $w\delta=\pi\ell/(2R)$, we have
+\[
+ |f_n|=2R\,\sin(w\delta)/w\ge 1/(\pi p).
+\]
+On the other hand the corresponding Fourier coefficient of $F_*$ equals $R\sin^2(\pi n a)/(\pi n)^2\le R(a-1/p)^2=O(p^{-5})$. The $R$ terms in $\|F-F_*\|_2^2$ at these frequencies give $\Omega(p^{-3})$. Grouped motion reduces this concentration while maintaining the filling exactly.
+
+\subt{Every hopping range}
+By the prime number theorem for the progression $3\bmod4$ the largest such prime at most $4R-1$ is asymptotic to $4R$. Taking that construction and using monotonicity in the range gives $I_R\sim 1/(96R)$ together with the lower bound. The sharper $O(R^{-13/4})$ estimate was obtained only for $4R-1$ prime. It does not give any lower bound on the correction beyond strict positivity for each individual $R$.
+\page{9 \quad Finite checks}
+\includegraphics[width=\linewidth]{profiles.png}
+
+\textbf{A.} A local view of the centered overlap relative to its lower-bound profile. At $p=127$ a peak near the fifth grid shift broadens and drops after moving the grouped ends. \textbf{B.} The ratio of excess costs $(I(E)-L_R)/(I(E_{\rm unif})-L_R)$ for fourteen individual trials. The dashed line marks the acceptance threshold of the interval comparison. Each trial uses the same number of occupied arcs and the same filling as its uniform counterpart.
+
+\subt{Computing a gap without truncating a Fourier series}
+The file \texttt{offsets.json} specifies common group displacements in units of $1/(32Rp)$. The proposed ends are rational, so the distributional formula in Section 3 gives an exact piecewise linear $F$ with rational breakpoints and values. On a piece of length $h$ with end values $y_0,y_1$ the contribution to $I$ is
+\[
+ \frac h3\left(y_0^2+y_0y_1+y_1^2\right).
+\]
+An integer sweep starting at $F(0)=1/4$ with slope $-R$ computes every piece. The comparison uses a rational lower enclosure of $L_R$. It verifies that the ratio in panel B is less than $17/20$ in each case. These examples were selected by numerical search. They do not assume global optimality or determine the answer to Section 1.
+
+A separate calculation uses periodic overlaps on the full cell grid. After rounding the computed overlap counts to integers, the resulting rational integrals agree for all 28 profiles. Exhaustive cell tests through 11 cells also check the equality criterion at variable filling.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Jones} N. G. Jones, \emph{Symmetry-resolved entanglement entropy in critical free-fermion chains}, \href{https://arxiv.org/abs/2202.11728v2}{arXiv:2202.11728v2}, Eq.~(23).
+\bibitem{Tor} S. Torquato, A. Scardicchio and C. E. Zachary, \emph{Point processes in arbitrary dimension from fermionic gases, random matrix theory, and number theory}, \href{https://arxiv.org/abs/0809.0449v5}{arXiv:0809.0449v5}, Eq.~(44).
+\bibitem{MB} S. Mertens and C. Bessenrodt, \emph{On the ground states of the Bernasconi model}, \href{https://arxiv.org/abs/cond-mat/9707104v2}{arXiv:cond-mat/9707104v2}, Sections 2 and 3.
+\end{thebibliography}
+\endgroup
+\end{document}

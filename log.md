@@ -1,0 +1,9 @@
+# Development notes, 26 December 2026
+
+OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, checks, code, graphics and writing. [Selected excerpts](actions.jsonl) contain twenty time-stamped sections from technical tool inputs. A single command can supply multiple excerpts. Environment details, unrelated tasks and complete return streams are omitted.
+
+1. Examined several measures of the spatial extent of off-site density correlations. An initial search for a bound on the largest individual correlation did not settle that optimization. The sum of their squares gives a direct structure-factor observable and permits an exact lower profile.
+2. Checked the free-fermion correlation convention against Jones and the overlap interpretation against Torquato, Scardicchio and Zachary. Compared the exact discrete patterns with the work of Mertens and Bessenrodt. The finite-block entropy problem in Physics Commons issue 9153 uses the same dispersion class and a different observable.
+3. Worked out the equality condition from endpoint differences. The prime-residue construction saturates the profile at a nearby filling. Equal expansion restores half filling and leaves coherent peaks at multiples of the grid size.
+4. Used reflected jumps to engineer better cancellation and balanced groups to conserve filling. Reviewed the phase estimate, high-frequency tail, linear penalty and equality exclusions separately. A second derivation checked the frequency sums.
+5. Numerical exploration initially included a composite period for which the pairing rule fails. The test suite uses only verified primes. After trying large motions, small integer displacements were more effective at these finite sizes. The final fourteen examples are checked by rational integration and full-grid overlap counts.
